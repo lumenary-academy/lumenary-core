@@ -29,7 +29,7 @@ Subject content stays in the sites: lessons, Lean, the Python sandbox and Python
 | `@lumenary/core/schema` | zod schemas: `CourseFile`, `CourseLessonFrontmatter`, `Exercise` and `exerciseUnion`, `ExercisesFile` and `exercisesFileOf`, `PageFrontmatter`, `Translation`, `Reference`, `VerificationLabel` |
 | `@lumenary/core/progress` | The optional, private progress store (`localStorage`, keys `lumenary:progress:v1` and `lumenary:progress:enabled`), `useProgress`, `lessonKey` (also in `@lumenary/core/progress-keys`, safe on the server) |
 | `@lumenary/core/achievements` | Achievements read from that progress: the engine, `useAchievements`, `AchievementList`, `AchievementNotice` and `ProgressSettings` (the switch for progress, with download, import and delete); see [docs/achievements.md](docs/achievements.md) |
-| `@lumenary/core/achievements/engine` | The pure part alone (facts, measures, `evaluate`, `reconcile`), for a site's list of achievements and its tests |
+| `@lumenary/core/achievements/engine` | The pure part alone (facts, measures, `evaluate`, `reconcile`), for a site's list of achievements and its tests; since 0.4.0, `custom` measures a site's own progress records |
 | `@lumenary/core/achievements/catalogue` | `achievementCatalogue`: a site's courses, levels and lessons as achievements need them (server-only) |
 | `@lumenary/core/cats` | Lumenary Scientia's cat guides: `NarratorAvatar`, `makeNarrator`, `guideLabel` (guide sets), `CatToggle` |
 | `@lumenary/core/code` | `CodeBlock` (fenced code, highlighted with Shiki on the server; a site can make a language runnable) and `highlight` |

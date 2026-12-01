@@ -11,6 +11,7 @@ import {
   courseCompleted,
   courseExplored,
   coursesStarted,
+  custom,
   evaluate,
   exercisesSolved,
   factsOf,
@@ -25,8 +26,9 @@ import {
   trailsVisited,
   type Achievement,
   type AchievementCatalogue,
+  type AchievementFacts,
 } from "../src/achievements/engine";
-import { courseCatalogue } from "../src/achievements/catalogue";
+import { achievementCatalogue, courseCatalogue } from "../src/achievements/catalogue";
 import { createCourseLoader } from "../src/course/loader";
 import { ACHIEVEMENTS_KEY, clearAll, emptyProgress, isEnabled, load, recordAttempt, recordLesson, setEnabled, withAttempt, type ProgressStore } from "../src/progress";
 import { loadUnlocked, syncAchievements } from "../src/achievements/store";
@@ -134,6 +136,32 @@ describe("measures", () => {
   });
 });
 
+describe("a site's own measures", () => {
+  /** A site that keeps words written beside the core's records, and says in its catalogue how many each course has. */
+  type WordStore = ProgressStore & { words?: Record<string, { right: number }> };
+  const words = (n: number) => custom<WordStore>((p) => tally(Object.values(p.words ?? {}).filter((r) => r.right > 0).length, n));
+  const wholeCourse = custom<WordStore, { words: Record<string, number> }>((p, site) => tally(Object.keys(p.words ?? {}).filter((k) => k.startsWith("spanish/")).length, site?.words.spanish ?? 0));
+  const withSite: AchievementCatalogue = { ...catalogue, site: { words: { spanish: 3 } } };
+  it("read the site's own records, which the store keeps beside the core's", () => {
+    const s: WordStore = { ...store({}), words: { "spanish/hola": { right: 1 }, "spanish/adiós": { right: 0 } } };
+    expect(words(2)(factsOf(s, withSite))).toEqual(tally(1, 2));
+    expect(factsOf(s, withSite).progress).toBe(s);
+  });
+  it("read the catalogue's site data, and see none without it", () => {
+    const s: WordStore = { ...store({}), words: { "spanish/hola": { right: 1 } } };
+    expect(wholeCourse(factsOf(s, withSite))).toEqual(tally(1, 3));
+    expect(factsOf(s, catalogue).site).toBeUndefined();
+    expect(wholeCourse(factsOf(s, catalogue))).toEqual(tally(1, 0));
+    expect(evaluate([{ id: "every-word", group: "words", measure: wholeCourse }], factsOf(s, catalogue))[0]).toMatchObject({ have: 1, need: 1, met: true });
+  });
+  it("see an empty store in facts written by hand, and leave the core's measures as they were", () => {
+    const f = factsOf(store({}), catalogue);
+    const byHand: AchievementFacts = { lessons: f.lessons, exercises: f.exercises, trails: f.trails, catalogueTrails: f.catalogueTrails, courses: f.courses };
+    expect(words(1)(byHand)).toEqual(tally(0, 1));
+    expect(lessonsVisited(1)(byHand)).toEqual(lessonsVisited(1)(f));
+  });
+});
+
 describe("evaluating and unlocking", () => {
   const defs: Achievement[] = [
     { id: "first-lesson", group: "lessons", measure: lessonsVisited(1) },
@@ -172,6 +200,10 @@ describe("the catalogue of a site's courses", () => {
     expect(lessons.map((l) => l.key)).toEqual(["demo/first-steps", "demo/next-steps"]);
     expect(lessons[0]!.exercises).toBeGreaterThan(0);
     expect(lessons[1]!.exercises).toBe(0);
+  });
+  it("carries a site's own data, only when it has some", () => {
+    expect(achievementCatalogue(loader, { site: { words: { demo: 3 } } }).site).toEqual({ words: { demo: 3 } });
+    expect("site" in achievementCatalogue(loader)).toBe(false);
   });
 });
 

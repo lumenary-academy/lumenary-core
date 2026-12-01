@@ -9,6 +9,7 @@ export {
   courseCompleted,
   courseExplored,
   coursesStarted,
+  custom,
   evaluate,
   exercisesSolved,
   factsOf,
