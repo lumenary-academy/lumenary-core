@@ -29,6 +29,7 @@
     "label": "Language",
     "choose": "Choose a language",
     "demoNote": "Six demonstration languages. Translations other than English are machine-generated drafts awaiting human review.",
+    "draftNote": "Translations other than English are machine-generated drafts awaiting human review.",
     "allLanguages": "See all languages and their status",
     "status": {
       "canonical": "Canonical source",

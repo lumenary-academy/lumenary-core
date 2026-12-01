@@ -29,6 +29,7 @@
     "label": "Idioma",
     "choose": "Elige un idioma",
     "demoNote": "Seis idiomas de demostración. Las traducciones distintas del inglés son borradores generados automáticamente que esperan revisión humana.",
+    "draftNote": "Las traducciones distintas del inglés son borradores generados automáticamente que esperan revisión humana.",
     "allLanguages": "Ver todos los idiomas y su estado",
     "status": {
       "canonical": "Fuente canónica",

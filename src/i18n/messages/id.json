@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "siteName": "Lumenary Academy",
+    "tagline": "Semua ilmu pengetahuan. Banyak bahasa. Setiap bangsa.",
+    "description": "Lumenary Academy: kursus gratis dan bersumber terbuka di bidang matematika, ilmu komputer, teknik, dan sains, kursus bahasa, serta persiapan ujian."
+  },
+  "nav": {
+    "skip": "Langsung ke konten",
+    "menu": "Menu",
+    "close": "Tutup",
+    "home": "Beranda",
+    "about": "Tentang",
+    "short": {
+      "about": "Tentang"
+    }
+  },
+  "theme": {
+    "label": "Tema warna",
+    "system": "Sistem",
+    "light": "Terang",
+    "dark": "Gelap"
+  },
+  "cats": {
+    "label": "Pemandu kucing",
+    "show": "Tampilkan pemandu kucing",
+    "hide": "Sembunyikan pemandu kucing"
+  },
+  "language": {
+    "label": "Bahasa",
+    "choose": "Pilih bahasa",
+    "demoNote": "Enam bahasa demonstrasi. Terjemahan selain bahasa Inggris merupakan draf buatan mesin yang masih menunggu tinjauan manusia.",
+    "draftNote": "Terjemahan selain bahasa Inggris merupakan draf buatan mesin yang masih menunggu tinjauan manusia.",
+    "allLanguages": "Lihat semua bahasa beserta statusnya",
+    "status": {
+      "canonical": "Sumber kanonis",
+      "machine-draft": "Draf mesin · belum ditinjau",
+      "human-reviewed": "Ditinjau manusia",
+      "math-reviewed": "Ditinjau secara matematis",
+      "incomplete": "Belum lengkap"
+    },
+    "fallbackNotice": "Halaman ini belum diterjemahkan ke {language}, sehingga ditampilkan dalam {fallback}.",
+    "draftNotice": "Ini adalah draf terjemahan buatan mesin. Draf ini belum ditinjau oleh manusia maupun oleh matematikawan.",
+    "staleNotice": "Teks aslinya sudah berubah sejak terjemahan ini dibuat; isinya mungkin sudah tidak mutakhir.",
+    "helpTranslate": "Bantu menerjemahkan"
+  },
+  "modes": {
+    "H": "Manusiawi",
+    "F": "Formal",
+    "C": "Komputasional",
+    "all": "Semua mode",
+    "lens": "Lensa",
+    "lensHelp": "Sorot satu mode penalaran"
+  },
+  "common": {
+    "learnMore": "Pelajari lebih lanjut",
+    "back": "Kembali",
+    "open": "Buka",
+    "comingSoon": "Direncanakan",
+    "optional": "Opsional",
+    "show": "Tampilkan",
+    "hide": "Sembunyikan",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "yes": "Ya",
+    "no": "Tidak",
+    "loading": "Memuat…"
+  },
+  "sections": {
+    "motivation": "Motivasi",
+    "intuition": "Intuisi",
+    "definitions": "Definisi",
+    "examples": "Contoh beserta pembahasan",
+    "human": "Penjelasan",
+    "proof": "Bukti",
+    "formal": "Matematika formal",
+    "computation": "Komputasi",
+    "visualization": "Jelajahi",
+    "exercises": "Latihan",
+    "misconceptions": "Kesalahpahaman umum",
+    "trails": "Jalur Keajaiban",
+    "sets": "Kaitan dengan teori himpunan",
+    "categories": "Kaitan dengan teori kategori",
+    "history": "Sejarah & konteks global",
+    "reading": "Bacaan lanjutan",
+    "reflection": "Renungan opsional",
+    "viewpoints": "Sudut pandang",
+    "vocabulary": "Kosakata",
+    "grammar": "Tata bahasa",
+    "dialogue": "Dialog",
+    "pronunciation": "Pelafalan",
+    "culture": "Budaya"
+  },
+  "blocks": {
+    "definition": "Definisi",
+    "theorem": "Teorema",
+    "proof": "Bukti",
+    "example": "Contoh",
+    "misconception": "Kesalahpahaman",
+    "note": "Catatan",
+    "reflection": "Renungan Kristen opsional",
+    "reflectionNote": "Sebuah renungan dari tradisi Kristen yang menginspirasi Lumenary Academy. Renungan ini bukan bagian dari matematika, dan Anda boleh melewatinya.",
+    "showReflection": "Baca renungan",
+    "hideReflection": "Sembunyikan",
+    "analogy": "Analogi, bukan konstruksi formal",
+    "forGrownUps": "Untuk orang dewasa",
+    "qed": "∎"
+  },
+  "lenses": {
+    "sets": "Teori himpunan",
+    "categories": "Teori kategori",
+    "topology": "Topologi",
+    "geometry": "Geometri",
+    "analysis": "Analisis",
+    "algebra": "Aljabar",
+    "number-theory": "Teori bilangan",
+    "combinatorics": "Kombinatorika",
+    "probability": "Probabilitas",
+    "logic": "Logika",
+    "computation": "Komputasi",
+    "physics": "Fisika"
+  },
+  "narrators": {
+    "chloe": "Chloe",
+    "chloeRole": "Sang Matematikawan",
+    "chloeQ": "Mengapa ini benar?",
+    "margaret": "Margaret",
+    "margaretRole": "Sang Ahli Komputasi",
+    "margaretQ": "Apa yang terjadi jika kita menghitungnya?",
+    "gideon": "Gideon",
+    "gideonRole": "Sang Formalis",
+    "gideonQ": "Bisakah kita membuktikannya dengan tepat?"
+  },
+  "lesson": {
+    "objectives": "Anda akan belajar",
+    "prerequisites": "Melanjutkan dari",
+    "noPrerequisites": "Tanpa prasyarat — mulai dari sini!",
+    "minutes": "{n} menit",
+    "contents": "Di halaman ini",
+    "next": "Pelajaran berikutnya",
+    "previous": "Pelajaran sebelumnya",
+    "sequence": "Urutan pelajaran",
+    "inThisLesson": "Dalam pelajaran ini",
+    "narrators": "Pemandu Anda",
+    "translation": "Terjemahan"
+  },
+  "exercise": {
+    "check": "Periksa",
+    "tryAgain": "Coba lagi",
+    "hint": "Tampilkan petunjuk",
+    "nextHint": "Petunjuk lain",
+    "hintN": "Petunjuk {n} dari {total}",
+    "solution": "Tampilkan penyelesaian lengkap",
+    "hideSolution": "Sembunyikan penyelesaian",
+    "correct": "Ya — jawaban Anda benar.",
+    "notYet": "Belum tepat. Dari kesalahanlah kita belajar — coba lihat sekali lagi.",
+    "answerPlaceholder": "Jawaban Anda",
+    "setPlaceholder": "mis. {1, 2, 3}",
+    "setHelp": "Tulis elemen-elemennya, dipisahkan dengan koma. Urutan dan pengulangan tidak berpengaruh — sama seperti pada himpunan!",
+    "integerPlaceholder": "Bilangan bulat, mis. −4",
+    "parseError": "Saya tidak dapat membaca jawaban itu — periksa formatnya lalu coba lagi.",
+    "chooseOne": "Pilih satu",
+    "chooseAll": "Pilih semua yang sesuai",
+    "difficulty": {
+      "warm-up": "Pemanasan",
+      "core": "Inti",
+      "stretch": "Tantangan"
+    },
+    "textPlaceholder": "Ketik jawaban Anda",
+    "accents": "Hampir benar: hanya tanda aksennya yang berbeda. Periksa setiap tanda aksen lalu coba lagi."
+  },
+  "trail": {
+    "revealHint": "Buka petunjuk {n}"
+  },
+  "lingua": {
+    "say": "Dengarkan"
+  },
+  "footer": {
+    "mission": "Akademi sains dan bahasa yang gratis, bersumber terbuka, dan terinspirasi iman Kristen, yang menyambut setiap pelajar.",
+    "license": "Kode: Apache-2.0 · Konten: CC BY-SA 4.0",
+    "noEndorsement": "Sebuah proyek independen. Tidak menyiratkan dukungan dari lembaga mana pun.",
+    "openSource": "Sumber terbuka",
+    "sourceCode": "Kode sumber",
+    "codeLicence": "Lisensi kode: Apache-2.0",
+    "contentLicence": "Lisensi konten: CC BY-SA 4.0"
+  },
+  "divisions": {
+    "eyebrow": "Tiga divisi",
+    "lead": "Lumenary Scientia mengajarkan sains, gratis dan bersumber terbuka untuk selamanya. Lumenary Lingua mengajarkan bahasa. Lumenary Prep mempersiapkan pelajar menghadapi ujian, sebagai layanan berbayar.",
+    "available": "Tersedia",
+    "pending": "Belum tersedia",
+    "scientiaWhat": "Sains",
+    "scientiaBadge": "Gratis dan bersumber terbuka",
+    "scientiaText": "Tanpa akun, tanpa iklan, dan tanpa paket berbayar, sekarang dan selamanya. Setiap bidang studi mencakup langkah pertama hingga garis depan ilmu, dalam pelajaran draf pertama yang masih menunggu tinjauan manusia. Cabang sains lainnya akan menyusul, dibangun dengan cara yang sama.",
+    "scientiaCta": "Lihat bidang studi",
+    "linguaWhat": "Bahasa",
+    "linguaText": "Setiap bahasa diajarkan melalui bahasa yang sudah dikuasai pelajar. Dua kursus pertama sudah dibuka, dari A1 hingga C2: bahasa Spanyol yang diajarkan dalam bahasa Inggris, dan bahasa Inggris yang diajarkan dalam bahasa Spanyol. Pasangan bahasa lainnya akan menyusul, dimulai dari bahasa-bahasa yang paling banyak dituturkan di dunia.",
+    "linguaCta": "Lihat kursus bahasa",
+    "prepWhat": "Persiapan ujian",
+    "prepBadge": "Berbayar",
+    "prepText": "Kursus untuk tes masuk, tes bahasa Inggris, dan ujian profesi, yang disusun dari sumber resmi masing-masing ujian. Satu harga per kursus, dibayar sekali, untuk akses seumur hidup. Membayar Prep tidak pernah menjadi syarat untuk menggunakan Scientia.",
+    "prepCta": "Kunjungi Lumenary Prep",
+    "more": "Selengkapnya tentang ketiga divisi"
+  },
+  "progress": {
+    "title": "Kemajuan saya",
+    "lead": "Pelacakan kemajuan bersifat opsional dan pribadi. Tidak ada data yang keluar dari perangkat ini, dan Anda tidak pernah perlu membuat akun.",
+    "enable": "Ingat kemajuan saya di perangkat ini",
+    "enabled": "Kemajuan hanya disimpan di peramban ini.",
+    "disabled": "Kemajuan tidak disimpan. Anda tetap dapat belajar dengan sangat baik tanpanya.",
+    "export": "Unduh data saya",
+    "import": "Impor data",
+    "clear": "Hapus semua kemajuan yang tersimpan",
+    "clearConfirm": "Hapus semua kemajuan yang tersimpan di perangkat ini?",
+    "lessonsVisited": "Pelajaran yang dikunjungi",
+    "exercisesSolved": "Latihan yang diselesaikan",
+    "trailsExplored": "Jalur Keajaiban yang dijelajahi",
+    "nothingYet": "Belum ada yang tersimpan.",
+    "noRankings": "Tidak ada papan peringkat, runtunan harian, atau pemeringkatan — belajar bukanlah perlombaan."
+  },
+  "achievements": {
+    "title": "Pencapaian",
+    "lead": "Tonggak-tonggak kecil di sepanjang perjalanan, dihitung dari kemajuan Anda di perangkat ini. Tidak perlu terburu-buru dan tidak ada tenggat waktu: semuanya menunggu Anda.",
+    "off": "Pencapaian merupakan bagian dari pelacakan kemajuan. Aktifkan pelacakan di atas jika Anda ingin mengumpulkannya; pelajaran tetap berfungsi sama baiknya tanpa pencapaian.",
+    "count": "{unlocked} dari {total} terbuka",
+    "unlocked": "Terbuka",
+    "unlockedOn": "Terbuka pada {date}",
+    "locked": "Belum",
+    "progress": "{have} dari {need}",
+    "notice": {
+      "one": "Pencapaian terbuka",
+      "many": "{n} pencapaian terbuka",
+      "more": "dan {n} lainnya",
+      "see": "Lihat pencapaian Anda",
+      "dismiss": "Tutup"
+    },
+    "groups": {
+      "lessons": "Pelajaran",
+      "exercises": "Latihan",
+      "levels": "Tingkat",
+      "courses": "Kursus"
+    }
+  }
+}

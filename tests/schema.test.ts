@@ -11,7 +11,10 @@ describe("course schemas", () => {
   it("accept a syllabus and reject an unknown teaching locale", () => {
     const course = fixture("courses/demo/course.json");
     expect(CourseFile.parse(course).levels[0]!.lessons).toEqual(["first-steps", "next-steps"]);
-    expect(CourseFile.safeParse({ ...course, locale: "fr" }).success).toBe(false);
+    // A course may be taught in any locale the core knows (its site must be served in it), and no other.
+    for (const locale of ["fr", "pt", "bn", "ru", "id"]) expect(CourseFile.safeParse({ ...course, locale }).success, locale).toBe(true);
+    expect(CourseFile.safeParse({ ...course, locale: "de" }).success).toBe(false);
+    expect(CourseFile.safeParse({ ...course, locale: "pt-BR" }).success).toBe(false);
     expect(CourseFile.safeParse({ ...course, id: "Not Kebab" }).success).toBe(false);
   });
   it("fill a lesson's optional frontmatter with defaults", () => {

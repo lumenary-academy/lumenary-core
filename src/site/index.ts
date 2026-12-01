@@ -7,7 +7,7 @@ export { SiteFooter, type FooterColumn, type FooterLink, type SiteFooterProps } 
 export { LanguageSelector } from "./LanguageSelector";
 export { ThemeToggle } from "./ThemeToggle";
 export { CATS_KEY, THEME_KEY, initScript } from "./init-scripts";
-export { RootLocalePage, rootLocaleScript } from "./RootLocalePage";
+export { RootLocalePage, rootLocaleScript, rootLocaleScriptFor } from "./RootLocalePage";
 
 /** The Lumenary sites, for footers and cross-links between them: change a site's address here, once. */
 export const ACADEMY_URL = "https://lumenary.academy/";
