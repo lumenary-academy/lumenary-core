@@ -29,6 +29,11 @@ export interface AchievementCatalogue {
   courses: CatalogueCourse[];
   /** Trail slugs, for a site with trails. */
   trails?: string[];
+  /**
+   * Since 0.4.0: whatever a site's own measures (`custom`) need beyond its courses and trails, for example
+   * how many words each level teaches. The core never reads it; `achievementCatalogue(loader, { site })` adds it.
+   */
+  site?: unknown;
 }
 
 /** Progress towards a goal: `have` out of `need`. */
@@ -66,6 +71,13 @@ export interface AchievementFacts {
   trails: number;
   catalogueTrails: Tally;
   courses: CourseFacts[];
+  /**
+   * Since 0.4.0, for a site's own measures (`custom`): the progress store as saved, with any records the
+   * site keeps beside the core's (`lessons`, `exercises`, `trails`), and the catalogue's `site` data.
+   * Optional only so that facts written by hand stay valid; `factsOf` always sets `progress`.
+   */
+  progress?: ProgressStore;
+  site?: unknown;
 }
 
 const sum = (xs: Tally[]): Tally => ({ have: xs.reduce((n, x) => n + x.have, 0), need: xs.reduce((n, x) => n + x.need, 0) });
@@ -101,6 +113,8 @@ export function factsOf(store: ProgressStore, catalogue: AchievementCatalogue): 
     trails: Object.keys(trails).length,
     catalogueTrails: tally(catalogueTrails.filter((t) => t in trails).length, catalogueTrails.length),
     courses,
+    progress: store,
+    ...(catalogue.site !== undefined ? { site: catalogue.site } : {}),
   };
 }
 
@@ -190,6 +204,19 @@ export const levelsSampled = (course: string, n?: number) => (f: AchievementFact
   if (!c) return tally(0, 1);
   return tally(c.levels.filter((l) => l.lessons.have > 0).length, n ?? c.levels.length);
 };
+
+/**
+ * Since 0.4.0: a site's own measure, over records it keeps in progress beside the core's. `read` gets the
+ * progress store as saved (typed as the site keeps it, `P`) and the catalogue's `site` data (`S`, or
+ * `undefined` if the catalogue has none), and returns progress towards the goal. Like every measure it
+ * may count only what the learner has done (never time, streaks or comparisons), and it sees nothing
+ * while progress is off, since nothing is saved then. For example, Lingua's words written:
+ *
+ *   custom<StoreWithVocab>((p) => tally(Object.values(p.vocab ?? {}).filter((r) => r.right > 0).length, 50))
+ */
+export function custom<P extends ProgressStore = ProgressStore, S = unknown>(read: (progress: P, site: S | undefined) => Tally): (f: AchievementFacts) => Tally {
+  return (f) => read((f.progress ?? { version: 1, lessons: {}, exercises: {}, trails: {} }) as P, f.site as S | undefined);
+}
 
 /** Problems with a list of achievements: ids that are not kebab-case, or are used twice. */
 export function checkAchievements(defs: readonly Achievement[]): string[] {

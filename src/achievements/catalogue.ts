@@ -22,6 +22,7 @@ export function courseCatalogue<E extends { id: string }>(loader: CourseLoader<E
   }));
 }
 
-export function achievementCatalogue<E extends { id: string }>(loader: CourseLoader<E>, options: { group?: (c: LoadedCourse) => string | undefined; trails?: string[] } = {}): AchievementCatalogue {
-  return { version: 1, courses: courseCatalogue(loader, options), ...(options.trails ? { trails: options.trails } : {}) };
+/** The whole catalogue: the courses, the trails if any, and (since 0.4.0) `site`, data for the site's own measures (`custom`). */
+export function achievementCatalogue<E extends { id: string }>(loader: CourseLoader<E>, options: { group?: (c: LoadedCourse) => string | undefined; trails?: string[]; site?: unknown } = {}): AchievementCatalogue {
+  return { version: 1, courses: courseCatalogue(loader, options), ...(options.trails ? { trails: options.trails } : {}), ...(options.site !== undefined ? { site: options.site } : {}) };
 }
