@@ -1,3 +1,5 @@
+import { LOCALES, type Locale } from "./i18n/config";
+
 /**
  * Locale-prefixed URLs for a statically exported Lumenary site (`/<locale>/<path>/`, with
  * `trailingSlash: true`). Not every page exists in every locale: a course is generated only in the
@@ -7,6 +9,11 @@
  * goes through `href`.
  */
 export interface RoutingConfig {
+  /**
+   * The locales the site is served in, in the order the language menu lists them (default: the six of
+   * `LOCALES`). The same list as the site's `createI18n({ served })`.
+   */
+  locales?: readonly Locale[];
   /** Site path of each course ("spanish", "cs", "lingua/spanish") → the one locale its pages are generated in. */
   courses?: Record<string, string>;
   /**
@@ -26,6 +33,8 @@ export interface RoutingConfig {
 
 export interface Routing {
   config: RoutingConfig;
+  /** The locales the site is served in (`config.locales`, else the six of `LOCALES`). */
+  locales: readonly Locale[];
   /** The locale in which a page is actually generated: the requested one, or the one it falls back to. */
   pageLocale: (locale: string, path: string) => string;
   /**
@@ -75,7 +84,7 @@ export function createRouting(config: RoutingConfig = {}): Routing {
     return href(locale, key !== undefined ? config.fallbacks![key] : rest.split("/")[0]);
   };
 
-  return { config, pageLocale, href, switchHref };
+  return { config, locales: config.locales ?? LOCALES, pageLocale, href, switchHref };
 }
 
 /** Plain locale-prefixed links, for a site whose every page exists in every locale. */

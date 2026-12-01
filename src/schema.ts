@@ -9,7 +9,7 @@
  * `exerciseUnion` and `exercisesFileOf`.
  */
 import { z } from "zod";
-import { LOCALES } from "./i18n/config";
+import { ALL_LOCALES } from "./i18n/config";
 
 /* ------------------------------------------------------------------ */
 /* Shared vocabulary                                                   */
@@ -167,8 +167,8 @@ export const CourseFile = z.object({
   subtitle: z.string(),
   /** Markdown paragraphs for the course page. */
   description: z.array(z.string()).min(1),
-  /** The language the course is taught in; its pages are generated in this site locale only. */
-  locale: z.enum(LOCALES),
+  /** The language the course is taught in; its pages are generated in this locale only, which the site must be served in. */
+  locale: z.enum(ALL_LOCALES),
   /** Lingua: the language being learned (BCP 47). */
   learn: z.string().optional(),
   /** Programming-language courses: the family they are listed under on /cs/languages/, and the year the language appeared. */

@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "siteName": "Lumenary Academy",
+    "tagline": "Toutes les sciences. De nombreuses langues. Toutes les nations.",
+    "description": "Lumenary Academy : des cours gratuits et open source de mathématiques, d’informatique, d’ingénierie et de sciences, des cours de langues et de la préparation aux examens."
+  },
+  "nav": {
+    "skip": "Passer au contenu",
+    "menu": "Menu",
+    "close": "Fermer",
+    "home": "Accueil",
+    "about": "À propos",
+    "short": {
+      "about": "À propos"
+    }
+  },
+  "theme": {
+    "label": "Thème de couleur",
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "cats": {
+    "label": "Chats guides",
+    "show": "Afficher les chats guides",
+    "hide": "Masquer les chats guides"
+  },
+  "language": {
+    "label": "Langue",
+    "choose": "Choisir une langue",
+    "demoNote": "Six langues de démonstration. Hormis l’anglais, toutes les versions sont des brouillons traduits automatiquement, en attente de relecture humaine.",
+    "draftNote": "Hormis l’anglais, toutes les versions sont des brouillons traduits automatiquement, en attente de relecture humaine.",
+    "allLanguages": "Voir toutes les langues et leur statut",
+    "status": {
+      "canonical": "Source de référence",
+      "machine-draft": "Brouillon automatique · non relu",
+      "human-reviewed": "Relu par un humain",
+      "math-reviewed": "Vérifié mathématiquement",
+      "incomplete": "Incomplet"
+    },
+    "fallbackNotice": "Cette page n’est pas encore traduite en {language} ; elle s’affiche donc en {fallback}.",
+    "draftNotice": "Cette traduction est un brouillon généré automatiquement. Elle n’a encore été relue ni par un humain ni par un mathématicien.",
+    "staleNotice": "Le texte original a été modifié depuis cette traduction ; elle n’est peut-être plus à jour.",
+    "helpTranslate": "Aider à traduire"
+  },
+  "modes": {
+    "H": "Humain",
+    "F": "Formel",
+    "C": "Calculatoire",
+    "all": "Tous les modes",
+    "lens": "Loupe",
+    "lensHelp": "Mettre en évidence un mode de raisonnement"
+  },
+  "common": {
+    "learnMore": "En savoir plus",
+    "back": "Retour",
+    "open": "Ouvrir",
+    "comingSoon": "Prévu",
+    "optional": "Facultatif",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "copy": "Copier",
+    "copied": "Copié",
+    "yes": "Oui",
+    "no": "Non",
+    "loading": "Chargement…"
+  },
+  "sections": {
+    "motivation": "Motivation",
+    "intuition": "Intuition",
+    "definitions": "Définitions",
+    "examples": "Exemples résolus",
+    "human": "Explication",
+    "proof": "Démonstration",
+    "formal": "Mathématiques formelles",
+    "computation": "Calcul",
+    "visualization": "Explorer",
+    "exercises": "Exercices",
+    "misconceptions": "Idées fausses courantes",
+    "trails": "Sentiers d’émerveillement",
+    "sets": "Lien avec la théorie des ensembles",
+    "categories": "Lien avec la théorie des catégories",
+    "history": "Histoire et contexte mondial",
+    "reading": "Pour aller plus loin",
+    "reflection": "Réflexion facultative",
+    "viewpoints": "Points de vue",
+    "vocabulary": "Vocabulaire",
+    "grammar": "Grammaire",
+    "dialogue": "Dialogue",
+    "pronunciation": "Prononciation",
+    "culture": "Culture"
+  },
+  "blocks": {
+    "definition": "Définition",
+    "theorem": "Théorème",
+    "proof": "Démonstration",
+    "example": "Exemple",
+    "misconception": "Idée fausse",
+    "note": "Remarque",
+    "reflection": "Réflexion chrétienne facultative",
+    "reflectionNote": "Une réflexion issue de la tradition chrétienne qui inspire Lumenary Academy. Elle ne fait pas partie des mathématiques, et vous êtes libre de la passer.",
+    "showReflection": "Lire la réflexion",
+    "hideReflection": "Masquer",
+    "analogy": "Une analogie, pas une construction formelle",
+    "forGrownUps": "Pour les adultes",
+    "qed": "∎"
+  },
+  "lenses": {
+    "sets": "Théorie des ensembles",
+    "categories": "Théorie des catégories",
+    "topology": "Topologie",
+    "geometry": "Géométrie",
+    "analysis": "Analyse",
+    "algebra": "Algèbre",
+    "number-theory": "Théorie des nombres",
+    "combinatorics": "Combinatoire",
+    "probability": "Probabilités",
+    "logic": "Logique",
+    "computation": "Calcul",
+    "physics": "Physique"
+  },
+  "narrators": {
+    "chloe": "Chloe",
+    "chloeRole": "La mathématicienne",
+    "chloeQ": "Pourquoi est-ce vrai ?",
+    "margaret": "Margaret",
+    "margaretRole": "La spécialiste du calcul",
+    "margaretQ": "Que se passe-t-il si on le calcule ?",
+    "gideon": "Gideon",
+    "gideonRole": "Le formaliste",
+    "gideonQ": "Peut-on le démontrer rigoureusement ?"
+  },
+  "lesson": {
+    "objectives": "Vous apprendrez à",
+    "prerequisites": "S’appuie sur",
+    "noPrerequisites": "Aucun prérequis : commencez ici !",
+    "minutes": "{n} min",
+    "contents": "Sur cette page",
+    "next": "Leçon suivante",
+    "previous": "Leçon précédente",
+    "sequence": "Suite des leçons",
+    "inThisLesson": "Dans cette leçon",
+    "narrators": "Vos guides",
+    "translation": "Traduction"
+  },
+  "exercise": {
+    "check": "Vérifier",
+    "tryAgain": "Réessayer",
+    "hint": "Afficher un indice",
+    "nextHint": "Un autre indice",
+    "hintN": "Indice {n} sur {total}",
+    "solution": "Afficher la solution détaillée",
+    "hideSolution": "Masquer la solution",
+    "correct": "Oui, c’est exact.",
+    "notYet": "Pas encore. C’est en se trompant qu’on apprend : jetez-y un nouveau coup d’œil.",
+    "answerPlaceholder": "Votre réponse",
+    "setPlaceholder": "p. ex. {1, 2, 3}",
+    "setHelp": "Écrivez les éléments séparés par des virgules. L’ordre et les répétitions n’ont pas d’importance, exactement comme dans un ensemble !",
+    "integerPlaceholder": "Un nombre entier, p. ex. −4",
+    "parseError": "Je n’ai pas pu lire cette réponse : vérifiez le format et réessayez.",
+    "chooseOne": "Choisissez une réponse",
+    "chooseAll": "Sélectionnez toutes les bonnes réponses",
+    "difficulty": {
+      "warm-up": "Échauffement",
+      "core": "Essentiel",
+      "stretch": "Défi"
+    },
+    "textPlaceholder": "Saisissez votre réponse",
+    "accents": "Presque : seuls les accents diffèrent. Vérifiez chaque accent et réessayez."
+  },
+  "trail": {
+    "revealHint": "Révéler l’indice {n}"
+  },
+  "lingua": {
+    "say": "Écouter"
+  },
+  "footer": {
+    "mission": "Une académie des sciences et des langues gratuite, open source et d’inspiration chrétienne, qui accueille tous les apprenants.",
+    "license": "Code : Apache-2.0 · Contenu : CC BY-SA 4.0",
+    "noEndorsement": "Un projet indépendant. Aucune caution institutionnelle n’est sous-entendue.",
+    "openSource": "Open source",
+    "sourceCode": "Code source",
+    "codeLicence": "Licence du code : Apache-2.0",
+    "contentLicence": "Licence du contenu : CC BY-SA 4.0"
+  },
+  "divisions": {
+    "eyebrow": "Trois branches",
+    "lead": "Lumenary Scientia enseigne les sciences, gratuitement et en open source, pour toujours. Lumenary Lingua enseigne les langues. Lumenary Prep prépare aux examens, sous forme de service payant.",
+    "available": "Disponible",
+    "pending": "En attente",
+    "scientiaWhat": "Les sciences",
+    "scientiaBadge": "Gratuit et open source",
+    "scientiaText": "Aucun compte, aucune publicité et aucune offre payante, aujourd’hui et pour toujours. Chaque matière va des premiers pas jusqu’aux frontières du savoir, dans des leçons à l’état de premier jet, en attente de relecture humaine. D’autres sciences suivront, conçues de la même manière.",
+    "scientiaCta": "Voir les matières",
+    "linguaWhat": "Les langues",
+    "linguaText": "Chaque langue est enseignée à travers une langue que l’apprenant connaît déjà. Les deux premiers cours sont ouverts, de A1 à C2 : l’espagnol enseigné en anglais, et l’anglais enseigné en espagnol. D’autres paires suivront, à commencer par les langues les plus parlées au monde.",
+    "linguaCta": "Voir les cours de langues",
+    "prepWhat": "Préparation aux examens",
+    "prepBadge": "Payant",
+    "prepText": "Des cours pour les tests d’admission, les tests d’anglais et les examens professionnels, conçus à partir des sources officielles de chaque examen. Un prix par cours, payé une seule fois, pour un accès à vie. Il n’est jamais nécessaire de payer Prep pour utiliser Scientia.",
+    "prepCta": "Visiter Lumenary Prep",
+    "more": "En savoir plus sur les trois branches"
+  },
+  "progress": {
+    "title": "Ma progression",
+    "lead": "Le suivi de la progression est facultatif et privé. Rien ne quitte cet appareil, et vous n’avez jamais besoin de compte.",
+    "enable": "Mémoriser ma progression sur cet appareil",
+    "enabled": "La progression est enregistrée dans ce navigateur uniquement.",
+    "disabled": "La progression n’est pas enregistrée. Vous pouvez très bien apprendre sans.",
+    "export": "Télécharger mes données",
+    "import": "Importer des données",
+    "clear": "Supprimer toute la progression enregistrée",
+    "clearConfirm": "Supprimer toute la progression enregistrée sur cet appareil ?",
+    "lessonsVisited": "Leçons consultées",
+    "exercisesSolved": "Exercices résolus",
+    "trailsExplored": "Sentiers d’émerveillement explorés",
+    "nothingYet": "Rien n’est encore enregistré.",
+    "noRankings": "Il n’y a ni tableau des scores, ni séries, ni classements : apprendre n’est pas une compétition."
+  },
+  "achievements": {
+    "title": "Succès",
+    "lead": "De petits jalons le long du chemin, comptés d’après votre progression sur cet appareil. Rien ne presse et il n’y a aucune échéance : ils vous attendent.",
+    "off": "Les succès font partie du suivi de la progression. Activez-le ci-dessus si vous souhaitez les collectionner ; les leçons fonctionnent tout aussi bien sans eux.",
+    "count": "Débloqués : {unlocked} sur {total}",
+    "unlocked": "Débloqué",
+    "unlockedOn": "Débloqué le {date}",
+    "locked": "Pas encore",
+    "progress": "{have} sur {need}",
+    "notice": {
+      "one": "Succès débloqué",
+      "many": "{n} succès débloqués",
+      "more": "et {n} de plus",
+      "see": "Voir vos succès",
+      "dismiss": "Fermer"
+    },
+    "groups": {
+      "lessons": "Leçons",
+      "exercises": "Exercices",
+      "levels": "Niveaux",
+      "courses": "Cours"
+    }
+  }
+}

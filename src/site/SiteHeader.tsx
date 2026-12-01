@@ -47,14 +47,16 @@ export interface SiteHeaderProps {
   hideNavOnHome?: boolean;
   /** Show the button that shows or hides the cat guides (Lumenary Scientia). */
   cats?: boolean;
-  /** How the site's paths map to locales (see `createRouting`); used by the links and the language menu. */
+  /** The site's locales and how its paths map to them (see `createRouting`); used by the links and the language menu. */
   routing?: RoutingConfig;
+  /** The note at the top of the language menu (default: the message `language.demoNote`, "Six demonstration languages. …"). */
+  languageNote?: string;
   /** A page listing every language and its status, linked from the language menu. */
   allLanguagesPath?: string;
 }
 
 /** The site header: the mark and wordmark, the navigation, the language menu and the theme switch. */
-export function SiteHeader({ division, siteName, nav: mainNav = [], mobileNav: mainMobileNav, sections = [], hideNavOnHome = false, cats = false, routing, allLanguagesPath }: SiteHeaderProps) {
+export function SiteHeader({ division, siteName, nav: mainNav = [], mobileNav: mainMobileNav, sections = [], hideNavOnHome = false, cats = false, routing, allLanguagesPath, languageNote }: SiteHeaderProps) {
   const { locale, t } = useI18n();
   const pathname = usePathname() ?? "";
   const [open, setOpen] = useState(false);
@@ -113,7 +115,7 @@ export function SiteHeader({ division, siteName, nav: mainNav = [], mobileNav: m
           </nav>
         )}
         <div className="ms-auto flex items-center gap-1">
-          <LanguageSelector routing={routing} allLanguagesPath={allLanguagesPath} />
+          <LanguageSelector routing={routing} allLanguagesPath={allLanguagesPath} note={languageNote} />
           {cats && <CatToggle />}
           <ThemeToggle />
           {showNav && mobileNav.length > 0 && (

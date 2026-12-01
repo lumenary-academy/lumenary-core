@@ -8,7 +8,8 @@ export { makeT, translate, type Json, type Messages, type TFunction } from "./tr
 export type MessageLoader = () => Promise<{ default: unknown }>;
 
 /**
- * The UI strings every Lumenary site shares (src/i18n/messages/<locale>.json): the header and
+ * The UI strings every Lumenary site shares (src/i18n/messages/<locale>.json, one per locale in
+ * `ALL_LOCALES`; a site loads only the ones it is served in): the header and
  * footer, the theme and language menus, lesson blocks and sections, exercises, the cat guides.
  * A site adds its own strings with `createMessages` (or `createI18n` in `@lumenary/core/i18n/server`).
  */
@@ -21,6 +22,11 @@ const coreLoaders: Record<Locale, MessageLoader> = {
   hi: () => import("./messages/hi.json"),
   "zh-Hans": () => import("./messages/zh-Hans.json"),
   sw: () => import("./messages/sw.json"),
+  fr: () => import("./messages/fr.json"),
+  pt: () => import("./messages/pt.json"),
+  bn: () => import("./messages/bn.json"),
+  ru: () => import("./messages/ru.json"),
+  id: () => import("./messages/id.json"),
 };
 
 /**

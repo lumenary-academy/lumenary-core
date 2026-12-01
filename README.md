@@ -1,6 +1,6 @@
 # @lumenary/core
 
-The shared core of the [Lumenary Academy](https://lumenary.academy) websites. Every Lumenary site (the umbrella site at lumenary.academy, Lumenary Scientia, Lumenary Lingua at [lingua.lumenary.academy](https://lingua.lumenary.academy), Lumenary Prep) depends on this one library instead of copying code: the design system, the brand, the header and footer, the six interface languages, MDX lessons with KaTeX, courses, exercises and the learner's private progress.
+The shared core of the [Lumenary Academy](https://lumenary.academy) websites. Every Lumenary site (the umbrella site at lumenary.academy, Lumenary Scientia, Lumenary Lingua at [lingua.lumenary.academy](https://lingua.lumenary.academy), Lumenary Prep) depends on this one library instead of copying code: the design system, the brand, the header and footer, the interface languages (eleven, of which each site serves its own choice), MDX lessons with KaTeX, courses, exercises and the learner's private progress.
 
 It ships TypeScript and TSX **source**, with no build step. A site compiles it with Next.js (`transpilePackages`), and Tailwind CSS v4 scans it for the classes its components use.
 
@@ -12,14 +12,14 @@ Subject content stays in the sites: lessons, Lean, the Python sandbox and Python
 | --- | --- |
 | `@lumenary/core/styles.css` | Design tokens (light and dark), base styles, `.card`, `.btn`, `.chip`, `.prose-lumen`, `.prose-ui`, Shiki and print styles |
 | `@lumenary/core/katex` | KaTeX's stylesheet and fonts, imported once for its side effect |
-| `@lumenary/core/fonts` | `fontVariables`: Inter, Source Serif 4, JetBrains Mono, Noto Sans Arabic and Devanagari, via `next/font` |
+| `@lumenary/core/fonts` | `fontVariables`: Inter, Source Serif 4, JetBrains Mono (all three with Cyrillic), Noto Sans Arabic, Devanagari and Bengali, via `next/font` |
 | `@lumenary/core/brand` | `LogoMark`, `Wordmark` (`division` = "Academy", "Scientia", "Lingua", "Prep"), `DIVISIONS` (the brand names) |
-| `@lumenary/core/site` | `SiteHeader`, `SiteFooter`, `LanguageSelector`, `ThemeToggle`, `initScript`, `RootLocalePage` (the language-picking `/`), and the sites' URLs (`ACADEMY_URL`, `SCIENTIA_URL`, `LINGUA_URL`, `PREP_URL`) |
-| `@lumenary/core/i18n` | The six locales (`LOCALES`, `LOCALE_META`, right-to-left, `negotiateLocale`, `languageName`), message catalogues (`createMessages`, `makeT`, `pickMessages`, `CORE_MESSAGES`) |
+| `@lumenary/core/site` | `SiteHeader`, `SiteFooter`, `LanguageSelector`, `ThemeToggle`, `initScript`, `RootLocalePage` (the language-picking `/`) and `rootLocaleScriptFor`, and the sites' URLs (`ACADEMY_URL`, `SCIENTIA_URL`, `LINGUA_URL`, `PREP_URL`) |
+| `@lumenary/core/i18n` | The locales (`ALL_LOCALES`, the eleven the core knows; `LOCALES`, the default six; `LOCALE_META`, right-to-left, `isLocale`, `negotiateLocale`, `LOCALE_ALIASES`, `languageName`), message catalogues (`createMessages`, `makeT`, `pickMessages`, `CORE_MESSAGES`) |
 | `@lumenary/core/i18n/client` | `I18nProvider`, `useI18n` |
-| `@lumenary/core/i18n/server` | `createI18n` (a site's `getMessages`, `getT` and `Messages` provider), `resolveLocale`, `formatNumber` |
-| `@lumenary/core/i18n/messages/<locale>.json` | The shared interface strings, in `en`, `es`, `ar`, `hi`, `sw` and `zh-Hans` |
-| `@lumenary/core/routing` | `createRouting`: locale-prefixed links for pages that exist only in some locales (a course in its teaching locale), and where the language menu sends a reader |
+| `@lumenary/core/i18n/server` | `createI18n` (a site's locales, `resolveLocale`, `getMessages`, `getT` and `Messages` provider), `resolveLocale`, `formatNumber` |
+| `@lumenary/core/i18n/messages/<locale>.json` | The shared interface strings, in `en`, `es`, `ar`, `hi`, `sw`, `zh-Hans`, `fr`, `pt`, `bn`, `ru` and `id` |
+| `@lumenary/core/routing` | `createRouting`: the site's locales, locale-prefixed links for pages that exist only in some locales (a course in its teaching locale), and where the language menu sends a reader |
 | `@lumenary/core/markdown` | `mdToHtml`, `mdInline`, `renderMdx`, `extractToc`, the KaTeX options and macros, `rehypeKatexHtml` (server-only) |
 | `@lumenary/core/lesson` | `makeBlocks` (`Section`, `Definition`, `Theorem`, `Proof`, `Example`, `Misconception`, `Note`, `Analogy`, `Figure`, `Reflection`, `Viewpoint`, `ForGrownUps`, `Narrator`), `makeLessonComponents`, `ExerciseList`, `TranslationNotice` |
 | `@lumenary/core/lesson/client` | `Say`, `Toc`, `LensArticle`, `RecordVisit`, `ProgressiveHints`, `SECTION_KINDS`, `LENSES` (safe in client components) |
@@ -159,7 +159,24 @@ A course page is then `<CourseOverview c={course} locale={locale} site={courseSi
 
 ### Interface strings
 
-A site's catalogue (`createI18n({ en, locales })`) is laid over the shared one. Add strings under new keys; do not redefine a shared key, because the core's translations of it would win over the site's English. A missing translation falls back to English, key by key.
+A site's catalogue (`createI18n({ en, locales })`, where `locales` holds the loaders of its translations) is laid over the shared one. Add strings under new keys; do not redefine a shared key, because the core's translations of it would win over the site's English. A missing translation falls back to English, key by key.
+
+### A site's locales
+
+The core knows eleven interface languages (`ALL_LOCALES`): their metadata (`LOCALE_META`: native name, direction, script, family, Intl tag), their shared strings, and how browser preferences map to them (`negotiateLocale`: `pt-BR` and `pt-PT` read `pt`, `fr-CA` reads `fr`, `bn-IN` and `bn-BD` read `bn`, the old code `in` reads `id`, spoken Arabic varieties read `ar`; Traditional Chinese is never silently converted). Six of them, `LOCALES` (`en`, `es`, `ar`, `hi`, `zh-Hans`, `sw`), are the default: a site that says nothing else is served in exactly those, as before 0.3.0. A site served in others lists them once and passes the list to the catalogue, the routing (which the header gives the language menu) and the root page:
+
+```ts
+// src/lib/site.ts
+import { LOCALES, type Locale } from "@lumenary/core/i18n";
+
+export const SITE_LOCALES = [...LOCALES, "fr", "pt", "bn", "ru", "id"] as const satisfies readonly Locale[];
+export const i18n = createI18n({ served: SITE_LOCALES, en, locales: { es: () => import("@/i18n/messages/es.json") /* , … */ } });
+export const routingConfig: RoutingConfig = { locales: SITE_LOCALES, courses: courses.courseLocales() };
+```
+
+Then `generateStaticParams` returns `i18n.locales`, pages call `i18n.resolveLocale(params)` (a 404 for a locale the site is not served in; the plain `resolveLocale` accepts the six), and the root page is `<RootLocalePage locales={SITE_LOCALES} />`. The language menu lists the site's locales in the order given; its note defaults to `language.demoNote` ("Six demonstration languages. …"), so a site with another list passes `languageNote={t("language.draftNote")}` to `SiteHeader`. A course may be taught in any of the eleven (`CourseFile.locale`); its site must be served in that locale.
+
+Adding a locale to the core means: its tag in `ALL_LOCALES`, its `LOCALE_META` and `LOCALE_UI_STATUS`, `src/i18n/messages/<tag>.json` with every key and its loader in `src/i18n/dictionary.ts`, an alias in `LOCALE_ALIASES` if browsers send another code for it, and a font in `src/fonts.ts` and the stacks in `styles.css` if its script needs one. The tests check the catalogue and the metadata.
 
 ### Where a site plugs in
 

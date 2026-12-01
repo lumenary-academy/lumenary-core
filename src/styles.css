@@ -21,6 +21,25 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/*
+ * Devanagari and Bengali, in the font stacks below. Both fonts have the danda (।, U+0964), which
+ * Bengali borrows from Devanagari; whichever comes first draws it, so Bengali text puts its own font first.
+ */
+:root {
+  --font-indic: var(--font-noto-deva), var(--font-noto-beng);
+}
+:lang(bn) {
+  --font-indic: var(--font-noto-beng), var(--font-noto-deva);
+}
+/*
+ * Bengali letters hang from a continuous headline (the matra), which letter-spacing pulls apart: text
+ * in Bengali keeps its natural spacing in the tracked labels (.eyebrow and the tracking-* utilities).
+ */
+.eyebrow:lang(bn),
+[class*="tracking-"]:lang(bn) {
+  letter-spacing: normal;
+}
+
 :root {
   color-scheme: light;
   --paper: #faf7f0;
@@ -150,9 +169,9 @@
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
 
-  --font-display: var(--font-source-serif), var(--font-noto-arabic), var(--font-noto-deva), "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", Georgia, serif;
-  --font-sans: var(--font-inter), var(--font-noto-arabic), var(--font-noto-deva), "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), var(--font-noto-arabic), var(--font-noto-deva), "Songti SC", "Noto Serif CJK SC", "PingFang SC", Georgia, serif;
+  --font-display: var(--font-source-serif), var(--font-noto-arabic), var(--font-indic), "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", Georgia, serif;
+  --font-sans: var(--font-inter), var(--font-noto-arabic), var(--font-indic), "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), var(--font-noto-arabic), var(--font-indic), "Songti SC", "Noto Serif CJK SC", "PingFang SC", Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --shadow-soft: var(--shadow);
