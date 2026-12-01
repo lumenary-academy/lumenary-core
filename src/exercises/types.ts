@@ -14,6 +14,8 @@ export interface RenderedExerciseBase {
   promptHtml: string;
   hintsHtml: string[];
   solutionHtml: string;
+  /** The progress key of the lesson the exercise is shown in (see `lessonKey`), so a right answer is credited to it. */
+  place?: string;
 }
 type Base = RenderedExerciseBase;
 

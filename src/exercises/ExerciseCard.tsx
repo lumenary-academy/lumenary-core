@@ -37,7 +37,7 @@ export function ExerciseCard({ exercise, index, bodies }: { exercise: RenderedEx
 
   const report = (ok: boolean, detail?: { html?: string; text?: string }) => {
     setVerdict({ ok, ...detail });
-    recordAttempt(exercise.id, ok);
+    recordAttempt(exercise.id, ok, exercise.place);
   };
 
   return (

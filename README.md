@@ -27,13 +27,16 @@ Subject content stays in the sites: lessons, Lean, the Python sandbox and Python
 | `@lumenary/core/exercises/render` | `renderExerciseList`: exercises' Markdown and maths to HTML (server-only) |
 | `@lumenary/core/course` | `createCourseLoader`, `CourseOverview`, `CourseLessonPage`, `CourseSite` (server-only) |
 | `@lumenary/core/schema` | zod schemas: `CourseFile`, `CourseLessonFrontmatter`, `Exercise` and `exerciseUnion`, `ExercisesFile` and `exercisesFileOf`, `PageFrontmatter`, `Translation`, `Reference`, `VerificationLabel` |
-| `@lumenary/core/progress` | The optional, private progress store (`localStorage`, keys `lumenary:progress:v1` and `lumenary:progress:enabled`) and `useProgress` |
+| `@lumenary/core/progress` | The optional, private progress store (`localStorage`, keys `lumenary:progress:v1` and `lumenary:progress:enabled`), `useProgress`, `lessonKey` (also in `@lumenary/core/progress-keys`, safe on the server) |
+| `@lumenary/core/achievements` | Achievements read from that progress: the engine, `useAchievements`, `AchievementList`, `AchievementNotice` and `ProgressSettings` (the switch for progress, with download, import and delete); see [docs/achievements.md](docs/achievements.md) |
+| `@lumenary/core/achievements/engine` | The pure part alone (facts, measures, `evaluate`, `reconcile`), for a site's list of achievements and its tests |
+| `@lumenary/core/achievements/catalogue` | `achievementCatalogue`: a site's courses, levels and lessons as achievements need them (server-only) |
 | `@lumenary/core/cats` | Lumenary Scientia's cat guides: `NarratorAvatar`, `makeNarrator`, `guideLabel` (guide sets), `CatToggle` |
 | `@lumenary/core/code` | `CodeBlock` (fenced code, highlighted with Shiki on the server; a site can make a language runnable) and `highlight` |
 | `@lumenary/core/pages` | `createPageLoader` and `ProsePage`: MDX prose pages in several locales with English fallback |
 | `@lumenary/core/ui` | `VerificationBadge`, `ModeBadge`, `PageHeader` |
 
-The browser keeps the same keys as before the split: `lumenary:theme`, `lumenary:cats`, `lumenary:locale` and the progress keys above.
+The browser keeps the same keys as before the split: `lumenary:theme`, `lumenary:cats`, `lumenary:locale` and the progress keys above. Since 0.2.0 it also keeps `lumenary:achievements:v1`, the achievements unlocked, only while progress is on; switching progress off or deleting it removes them too.
 
 ## Installing it in a site
 
@@ -174,7 +177,7 @@ The core keeps the main repository's markup, CSS classes and props, and turns it
 ```bash
 npm install
 npm run typecheck
-npm test        # schemas, routing, locales and catalogue parity, Markdown and MDX, answer parsing, loaders, guide sets
+npm test        # schemas, routing, locales and catalogue parity, Markdown and MDX, answer parsing, loaders, guide sets, progress and achievements
 ```
 
 The tests cover the parts that need no browser. A change to the components is checked by building a site against the linked core (`file:../lumenary-core`) and looking at it.

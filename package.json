@@ -1,7 +1,7 @@
 {
   "name": "@lumenary/core",
-  "version": "0.1.1",
-  "description": "The shared core of the Lumenary Academy sites: design tokens, brand, site chrome, i18n, MDX lessons, courses, exercises and progress.",
+  "version": "0.2.0",
+  "description": "The shared core of the Lumenary Academy sites: design tokens, brand, site chrome, i18n, MDX lessons, courses, exercises, progress and achievements.",
   "license": "Apache-2.0",
   "type": "module",
   "repository": {
@@ -23,6 +23,9 @@
   ],
   "exports": {
     "./styles.css": "./src/styles.css",
+    "./achievements": "./src/achievements/index.ts",
+    "./achievements/catalogue": "./src/achievements/catalogue.ts",
+    "./achievements/engine": "./src/achievements/engine.ts",
     "./brand": "./src/brand/index.ts",
     "./cats": "./src/cats/index.ts",
     "./code": "./src/code/index.ts",
@@ -40,6 +43,7 @@
     "./markdown": "./src/markdown/index.ts",
     "./pages": "./src/pages/index.ts",
     "./progress": "./src/progress.ts",
+    "./progress-keys": "./src/progress-keys.ts",
     "./routing": "./src/routing.ts",
     "./schema": "./src/schema.ts",
     "./site": "./src/site/index.ts",

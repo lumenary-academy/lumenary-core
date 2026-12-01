@@ -74,6 +74,7 @@ export function Toc({ entries, title }: { entries: { id: string; title: string }
   );
 }
 
+/** Records a visit to a lesson (by its progress key, `lessonKey(course.path, slug)` for a course's lesson) or a trail, when progress is on. */
 export function RecordVisit({ kind, slug }: { kind: "lesson" | "trail"; slug: string }) {
   useEffect(() => {
     if (kind === "lesson") recordLesson(slug);
