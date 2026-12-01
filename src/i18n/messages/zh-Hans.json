@@ -99,6 +99,7 @@
     "note": "注",
     "reflection": "可选的基督教默想",
     "reflectionNote": "这是一段来自基督教传统的默想，这一传统启发了 Lumenary Academy。它不属于数学内容，你完全可以跳过。",
+    "reflectionNoteLesson": "这是一段来自基督教传统的默想，这一传统启发了 Lumenary Academy。它不属于本课内容，你完全可以跳过。",
     "showReflection": "阅读默想",
     "hideReflection": "隐藏",
     "analogy": "这是类比，不是形式化构造",

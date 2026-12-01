@@ -4,7 +4,7 @@ import { Check, ChevronDown, Lightbulb, Sparkles } from "lucide-react";
 import { useId, useState, type ComponentType } from "react";
 import { useI18n } from "../i18n/client";
 import { recordAttempt } from "../progress";
-import { checkText, normalizeText, parseInteger, parseSet, setKey, setsEqual, normalizeElement } from "./parse";
+import { checkText, matchesText, parseInteger, parseSet, setKey, setsEqual, normalizeElement } from "./parse";
 import type { OnResult, RenderedCoreExercise, RenderedExercise } from "./types";
 
 type Verdict = { ok: boolean; html?: string; text?: string } | null;
@@ -27,8 +27,10 @@ type Core<T extends RenderedCoreExercise["type"]> = Extract<RenderedCoreExercise
  * One exercise: prompt, answer area, feedback, progressive hints and a worked solution. The core
  * checks `choice`, `integer`, `set` and `text` answers in the browser; a site adds its own types
  * (Lumenary Scientia's `python`) by wrapping this card in a client component that passes `bodies`.
+ * `modes={false}` leaves out the reasoning-mode label (human, formal, computational), which means
+ * nothing in a language course.
  */
-export function ExerciseCard({ exercise, index, bodies }: { exercise: RenderedExercise; index?: number; bodies?: Record<string, ExerciseBody> }) {
+export function ExerciseCard({ exercise, index, bodies, modes = true }: { exercise: RenderedExercise; index?: number; bodies?: Record<string, ExerciseBody>; modes?: boolean }) {
   const { t } = useI18n();
   const uid = useId();
   const [hintsShown, setHintsShown] = useState(0);
@@ -41,7 +43,7 @@ export function ExerciseCard({ exercise, index, bodies }: { exercise: RenderedEx
   };
 
   return (
-    <article id={`ex-${exercise.id}`} className="card overflow-hidden" data-mode={exercise.mode} aria-labelledby={`${uid}-title`}>
+    <article id={`ex-${exercise.id}`} className="card overflow-hidden" {...(modes ? { "data-mode": exercise.mode } : {})} aria-labelledby={`${uid}-title`}>
       <header className="flex flex-wrap items-center gap-2 border-b border-line bg-paper-2/50 px-5 py-3">
         <h3 id={`${uid}-title`} className="font-sans text-sm font-bold text-ink">
           {index !== undefined ? `${index + 1}. ` : ""}
@@ -50,7 +52,7 @@ export function ExerciseCard({ exercise, index, bodies }: { exercise: RenderedEx
         <span className={`rounded-full px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide ${DIFF_STYLE[exercise.difficulty]}`}>
           {t(`exercise.difficulty.${exercise.difficulty}`)}
         </span>
-        <span className="ms-auto text-xs font-semibold text-muted">{t(`modes.${exercise.mode}`)}</span>
+        {modes && <span className="ms-auto text-xs font-semibold text-muted">{t(`modes.${exercise.mode}`)}</span>}
       </header>
       <div className="space-y-4 px-5 py-5">
         <Html html={exercise.promptHtml} className="prose-lumen text-[1.02rem]" />
@@ -229,7 +231,7 @@ function TextBody({ exercise, onResult }: { exercise: Core<"text">; onResult: On
     const verdict = checkText(value, exercise.answers);
     if (verdict === "right") return onResult(true);
     if (verdict === "accents") return onResult(false, { text: t("exercise.accents") });
-    const fb = exercise.feedback.find((f) => normalizeText(f.match) === normalizeText(value));
+    const fb = exercise.feedback.find((f) => matchesText(value, f.match));
     onResult(false, fb ? { html: fb.html } : undefined);
   };
   return (

@@ -99,6 +99,7 @@
     "note": "Note",
     "reflection": "Optional Christian reflection",
     "reflectionNote": "A reflection from the Christian tradition that inspires Lumenary Academy. It is not part of the mathematics and you are welcome to skip it.",
+    "reflectionNoteLesson": "A reflection from the Christian tradition that inspires Lumenary Academy. It is not part of the lesson and you are welcome to skip it.",
     "showReflection": "Read the reflection",
     "hideReflection": "Hide",
     "analogy": "Analogy, not a formal construction",

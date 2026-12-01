@@ -61,8 +61,11 @@ export function setKey(s: Set<string>): string {
 }
 
 /**
- * Canonical form of a typed phrase: case, spacing, quotes and the punctuation around a sentence
- * (¿ ¡ . ! ? …) don't count; accents and inner punctuation do.
+ * Canonical form of a typed phrase: case, spacing, quotes and the punctuation that ends a sentence
+ * don't count; accents and inner punctuation do. The end punctuation is that of every keyboard the
+ * courses are typed on: . ! ? … , the full-width 。 ． ？ ！ of Chinese and Japanese keyboards, Arabic ؟
+ * and Urdu ۔, and the Devanagari danda । and double danda ॥. (¿ and ¡ open a sentence.) It is applied
+ * alike to the learner's answer and to the accepted ones.
  */
 export function normalizeText(input: string): string {
   return input
@@ -70,10 +73,47 @@ export function normalizeText(input: string): string {
     .replace(/[’‘`´]/g, "'")
     .replace(/[“”«»]/g, '"')
     .trim()
-    .replace(/^[¿¡"'\s]+|[.!?…"'\s]+$/g, "")
+    .replace(/^[¿¡"'\s]+|[.!?…"'\s。．？！؟۔।॥]+$/g, "")
     .replace(/\s+([,;:])/g, "$1")
     .replace(/\s+/g, " ")
     .toLocaleLowerCase();
+}
+
+/**
+ * Punctuation that Chinese, Japanese, Arabic and Hindi keyboards type in place of the ASCII marks, with
+ * the space their full-width or spaced forms already show.
+ */
+const KEYBOARD_MARKS: Record<string, string> = {
+  "，": ", ",
+  "；": "; ",
+  "：": ": ",
+  "。": ". ",
+  "．": ". ",
+  "？": "? ",
+  "！": "! ",
+  "،": ", ",
+  "؛": "; ",
+  "؟": "? ",
+  "۔": ". ",
+  "।": ". ",
+  "॥": ". ",
+};
+
+/**
+ * A learner's typed phrase as an ASCII keyboard would have typed it: the punctuation above, and the
+ * rest of the full-width forms (letters, digits, brackets, quotes; U+FF01–FF5E) and the ideographic
+ * space, by NFKC. It is a second reading of the learner's input only: the accepted answers are never
+ * folded, so a phrase in Chinese or Arabic keeps its own punctuation (`checkText`).
+ */
+export function foldKeyboard(input: string): string {
+  return input
+    .replace(/[，；：。．？！،؛؟۔।॥]/g, (c) => KEYBOARD_MARKS[c]!)
+    .replace(/[！-～　]/g, (c) => c.normalize("NFKC"));
+}
+
+/** The learner's phrase as typed, and folded to an ASCII keyboard's (`foldKeyboard`), normalised; empty readings dropped. */
+function readings(input: string): string[] {
+  return [...new Set([normalizeText(input), normalizeText(foldKeyboard(input))])].filter(Boolean);
 }
 
 /** The phrase without its accents (ñ and ü included), to tell a learner the accents are the only slip. */
@@ -81,11 +121,21 @@ export function stripAccents(input: string): string {
   return input.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
 }
 
-/** "right", "accents" (right but for accents) or "wrong". */
+/**
+ * "right", "accents" (right but for accents) or "wrong". The learner's phrase is right if it matches an
+ * accepted answer as typed, or as an ASCII keyboard would have typed it (`foldKeyboard`).
+ */
 export function checkText(input: string, answers: readonly string[]): "right" | "accents" | "wrong" {
-  const got = normalizeText(input);
-  if (!got) return "wrong";
+  const got = readings(input);
+  if (got.length === 0) return "wrong";
   const wanted = answers.map(normalizeText);
-  if (wanted.includes(got)) return "right";
-  return wanted.map(stripAccents).includes(stripAccents(got)) ? "accents" : "wrong";
+  if (got.some((g) => wanted.includes(g))) return "right";
+  const bare = wanted.map(stripAccents);
+  return got.some((g) => bare.includes(stripAccents(g))) ? "accents" : "wrong";
+}
+
+/** Whether a typed phrase is a given one (a feedback rule's `match`), read as `checkText` reads it. */
+export function matchesText(input: string, phrase: string): boolean {
+  const want = normalizeText(phrase);
+  return want !== "" && readings(input).includes(want);
 }

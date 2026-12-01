@@ -39,6 +39,18 @@ export interface CourseSite<E = Exercise> {
    * one, or for a course it returns nothing for, Lumenary Math's default labels.
    */
   guides?: (c: LoadedCourse) => string | undefined;
+  /**
+   * The reasoning modes (human, formal, computational): the badges beside a section's kind and on every
+   * exercise card (default true; Lumenary Lingua's language courses have none). A site's own exercise
+   * card receives it as its `modes` prop.
+   */
+  modes?: boolean;
+  /**
+   * The message key of the note inside an optional reflection. The default, `blocks.reflectionNoteLesson`,
+   * says it is not part of the lesson; Lumenary Math's wording, "not part of the mathematics", is
+   * `blocks.reflectionNote`.
+   */
+  reflectionNote?: string;
   /** The site's own MDX components for a lesson (links, widgets, a runnable code block…), laid over the core's. */
   components?: (ctx: { c: LoadedCourse; slug: string; locale: Locale; t: TFunction }) => MdxComponents;
   /** A card for exercise types the site adds, and how to render them (Lumenary Scientia: Python). */
@@ -182,7 +194,7 @@ export async function CourseLessonPage<E>({ c, slug, locale, site }: { c: Loaded
   const key = lessonKey(c.path, slug);
   const exercises = renderExerciseList(getCourseExercises(c, slug) as never, slug, fm.title, site.renderExercise).map((e) => ({ ...e, place: key }));
   const components: MdxComponents = {
-    ...makeLessonComponents({ t, exercises, ExerciseCard: site.ExerciseCard, cats, guides: site.guides?.(c) }),
+    ...makeLessonComponents({ t, exercises, ExerciseCard: site.ExerciseCard, cats, guides: site.guides?.(c), modes: site.modes ?? true, reflectionNote: site.reflectionNote }),
     pre: CodeBlock,
     LessonLink: ({ slug: to, children }: { slug: string; children?: React.ReactNode }) => {
       if (!c.slugs.includes(to)) throw new Error(`<LessonLink slug="${to}">: no such lesson in ${c.dir}`);

@@ -7,24 +7,34 @@ import { LENSES, SECTION_KINDS, type Lens, type SectionKind } from "./kinds";
 
 type P = { children?: React.ReactNode };
 
+/** The default note inside an optional reflection: it is not part of the lesson (see `makeBlocks`). */
+const REFLECTION_NOTE = "blocks.reflectionNoteLesson";
+
 /**
  * The lesson blocks every Lumenary lesson may use (`<Section>`, `<Definition>`, `<Example>`, `<Note>`,
  * `<Misconception>`, `<Analogy>`, `<Figure>`, `<Reflection>`, …), with their labels in the page's
  * language. `<Narrator>` is Lumenary Scientia's cat guides, labelled with their roles in the guide set
  * `guides` (default: Lumenary Math's; see `guideLabel`); a site without them leaves it out.
+ *
+ * - `modes: false` leaves out the reasoning-mode badge (human, formal, computational) beside a section's
+ *   kind, for a site whose lessons have no reasoning modes (Lumenary Lingua).
+ * - `reflectionNote` is the message key of the line at the top of an opened `<Reflection>`. The default,
+ *   `blocks.reflectionNoteLesson`, says the reflection is not part of the lesson; Lumenary Math's
+ *   wording, "not part of the mathematics", is `blocks.reflectionNote`. A site may name a key of its own.
  */
-export function makeBlocks(t: TFunction, { guides }: { guides?: string } = {}) {
+export function makeBlocks(t: TFunction, { guides, modes = true, reflectionNote = REFLECTION_NOTE }: { guides?: string; modes?: boolean; reflectionNote?: string } = {}) {
   function Section({ id, kind, title, children }: P & { id: string; kind: SectionKind; title: string }) {
     const meta = SECTION_KINDS[kind] ?? SECTION_KINDS.human;
     const { Icon } = meta;
+    const mode = modes ? meta.mode : null;
     return (
-      <section id={id} data-kind={kind} {...(meta.mode ? { "data-mode": meta.mode } : {})} className="scroll-mt-24 border-t border-line py-12 first:border-t-0 first:pt-2">
+      <section id={id} data-kind={kind} {...(mode ? { "data-mode": mode } : {})} className="scroll-mt-24 border-t border-line py-12 first:border-t-0 first:pt-2">
         <div className="mb-3 flex flex-wrap items-center gap-2.5">
           <span className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] ${kind === "trails" ? "text-gold-ink" : "text-muted"}`}>
             <Icon size={14} aria-hidden="true" />
             {t(`sections.${kind}`)}
           </span>
-          {meta.mode && <ModeBadge mode={meta.mode} label={t(`modes.${meta.mode}`)} compact />}
+          {mode && <ModeBadge mode={mode} label={t(`modes.${mode}`)} compact />}
         </div>
         <h2 className="text-[1.85rem] font-semibold leading-tight text-ink">{title}</h2>
         <div className="prose-lumen mt-6">{children}</div>
@@ -100,7 +110,7 @@ export function makeBlocks(t: TFunction, { guides }: { guides?: string } = {}) {
           <ChevronDown size={16} className="text-muted transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
         <div className="border-t border-line px-5 py-4 font-serif text-[1.02rem] leading-relaxed text-ink-2">
-          <p className="mb-3 font-sans text-xs text-muted">{t("blocks.reflectionNote")}</p>
+          <p className="mb-3 font-sans text-xs text-muted">{t(reflectionNote)}</p>
           <div className="[&>*+*]:mt-3">{children}</div>
         </div>
       </details>
