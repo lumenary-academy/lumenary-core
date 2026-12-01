@@ -10,7 +10,8 @@ import { mdInline, mdToHtml } from "../markdown/markdown";
 import { extractToc, renderMdx, type MdxComponents } from "../markdown/mdx";
 import { makeLessonComponents } from "../lesson/components";
 import type { ExerciseCardComponent } from "../lesson/Exercises";
-import { Toc } from "../lesson/LessonChrome";
+import { RecordVisit, Toc } from "../lesson/LessonChrome";
+import { lessonKey } from "../progress-keys";
 import { VerificationBadge } from "../ui/Badges";
 import { NarratorAvatar } from "../cats/Narrators";
 import { CatToggle } from "../cats/CatToggle";
@@ -177,7 +178,9 @@ export async function CourseLessonPage<E>({ c, slug, locale, site }: { c: Loaded
   const cats = site.cats ?? true;
   const lesson = getCourseLesson(c, slug);
   const fm = lesson.frontmatter;
-  const exercises = renderExerciseList(getCourseExercises(c, slug) as never, slug, fm.title, site.renderExercise);
+  // Each exercise carries its lesson's progress key, so a right answer is credited to this lesson.
+  const key = lessonKey(c.path, slug);
+  const exercises = renderExerciseList(getCourseExercises(c, slug) as never, slug, fm.title, site.renderExercise).map((e) => ({ ...e, place: key }));
   const components: MdxComponents = {
     ...makeLessonComponents({ t, exercises, ExerciseCard: site.ExerciseCard, cats, guides: site.guides?.(c) }),
     pre: CodeBlock,
@@ -327,6 +330,7 @@ export async function CourseLessonPage<E>({ c, slug, locale, site }: { c: Loaded
           </aside>
 
           <article className="min-w-0">
+            <RecordVisit kind="lesson" slug={key} />
             {content}
             {fm.references.length > 0 && (
               <section className="border-t border-line py-10" aria-labelledby="lesson-references">

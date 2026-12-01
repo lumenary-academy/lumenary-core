@@ -199,5 +199,44 @@
     "prepText": "Cursos para exámenes de admisión, exámenes de inglés y exámenes profesionales, elaborados a partir de las fuentes oficiales de cada examen. Un precio por curso, pagado una sola vez, con acceso de por vida. Nunca hace falta pagar Prep para usar Scientia.",
     "prepCta": "Visitar Lumenary Prep",
     "more": "Más sobre las tres divisiones"
+  },
+  "progress": {
+    "title": "Mi progreso",
+    "lead": "El seguimiento del progreso es opcional y privado. Nada sale de este dispositivo y nunca necesitas una cuenta.",
+    "enable": "Recordar mi progreso en este dispositivo",
+    "enabled": "El progreso se guarda solo en este navegador.",
+    "disabled": "El progreso no se está guardando. Puedes aprender perfectamente sin él.",
+    "export": "Descargar mis datos",
+    "import": "Importar datos",
+    "clear": "Borrar todo el progreso guardado",
+    "clearConfirm": "¿Borrar todo el progreso guardado en este dispositivo?",
+    "lessonsVisited": "Lecciones visitadas",
+    "exercisesSolved": "Ejercicios resueltos",
+    "trailsExplored": "Senderos del Asombro explorados",
+    "nothingYet": "Todavía no hay nada guardado.",
+    "noRankings": "No hay tablas de posiciones, rachas ni clasificaciones: aprender no es una competición."
+  },
+  "achievements": {
+    "title": "Logros",
+    "lead": "Pequeños hitos en el camino, contados a partir de tu progreso en este dispositivo. No hay prisa ni plazos: te esperan.",
+    "off": "Los logros forman parte del seguimiento del progreso. Actívalo arriba si quieres reunirlos; las lecciones funcionan igual de bien sin ellos.",
+    "count": "{unlocked} de {total} desbloqueados",
+    "unlocked": "Desbloqueado",
+    "unlockedOn": "Desbloqueado el {date}",
+    "locked": "Todavía no",
+    "progress": "{have} de {need}",
+    "notice": {
+      "one": "Logro desbloqueado",
+      "many": "{n} logros desbloqueados",
+      "more": "y {n} más",
+      "see": "Ver tus logros",
+      "dismiss": "Cerrar"
+    },
+    "groups": {
+      "lessons": "Lecciones",
+      "exercises": "Ejercicios",
+      "levels": "Niveles",
+      "courses": "Cursos"
+    }
   }
 }

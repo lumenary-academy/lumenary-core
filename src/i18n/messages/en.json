@@ -199,5 +199,44 @@
     "prepText": "Courses for admissions tests, English-language tests and professional exams, built from each exam’s official sources. One price per course, paid once, for lifetime access. Paying for Prep is never needed to use Scientia.",
     "prepCta": "Visit Lumenary Prep",
     "more": "More about the three divisions"
+  },
+  "progress": {
+    "title": "My progress",
+    "lead": "Progress tracking is optional and private. Nothing leaves this device, and you never need an account.",
+    "enable": "Remember my progress on this device",
+    "enabled": "Progress is being saved in this browser only.",
+    "disabled": "Progress is not being saved. You can learn perfectly well without it.",
+    "export": "Download my data",
+    "import": "Import data",
+    "clear": "Delete all saved progress",
+    "clearConfirm": "Delete all saved progress on this device?",
+    "lessonsVisited": "Lessons visited",
+    "exercisesSolved": "Exercises solved",
+    "trailsExplored": "Wonder Trails explored",
+    "nothingYet": "Nothing saved yet.",
+    "noRankings": "There are no leaderboards, streaks or rankings — learning isn’t a competition."
+  },
+  "achievements": {
+    "title": "Achievements",
+    "lead": "Small milestones along the way, counted from your progress on this device. There is no hurry and no deadline: they wait for you.",
+    "off": "Achievements are part of progress tracking. Switch it on above if you would like to collect them; the lessons work just as well without them.",
+    "count": "{unlocked} of {total} unlocked",
+    "unlocked": "Unlocked",
+    "unlockedOn": "Unlocked on {date}",
+    "locked": "Not yet",
+    "progress": "{have} of {need}",
+    "notice": {
+      "one": "Achievement unlocked",
+      "many": "{n} achievements unlocked",
+      "more": "and {n} more",
+      "see": "See your achievements",
+      "dismiss": "Dismiss"
+    },
+    "groups": {
+      "lessons": "Lessons",
+      "exercises": "Exercises",
+      "levels": "Levels",
+      "courses": "Courses"
+    }
   }
 }

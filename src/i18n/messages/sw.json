@@ -199,5 +199,44 @@
     "prepText": "Kozi za mitihani ya kujiunga na vyuo, mitihani ya lugha ya Kiingereza na mitihani ya kitaaluma, zilizojengwa kutoka vyanzo rasmi vya kila mtihani. Bei moja kwa kila kozi, inayolipwa mara moja, kwa ufikiaji wa maisha yote. Kulipia Prep hakuhitajiki kamwe ili kutumia Scientia.",
     "prepCta": "Tembelea Lumenary Prep",
     "more": "Zaidi kuhusu vitengo vitatu"
+  },
+  "progress": {
+    "title": "Maendeleo yangu",
+    "lead": "Kufuatilia maendeleo ni hiari na ni faragha. Hakuna kinachotoka kwenye kifaa hiki, na hutahitaji akaunti kamwe.",
+    "enable": "Kumbuka maendeleo yangu kwenye kifaa hiki",
+    "enabled": "Maendeleo yanahifadhiwa kwenye kivinjari hiki pekee.",
+    "disabled": "Maendeleo hayahifadhiwi. Unaweza kujifunza vizuri kabisa bila hayo.",
+    "export": "Pakua data yangu",
+    "import": "Ingiza data",
+    "clear": "Futa maendeleo yote yaliyohifadhiwa",
+    "clearConfirm": "Futa maendeleo yote yaliyohifadhiwa kwenye kifaa hiki?",
+    "lessonsVisited": "Masomo yaliyotembelewa",
+    "exercisesSolved": "Mazoezi yaliyotatuliwa",
+    "trailsExplored": "Njia za Maajabu zilizochunguzwa",
+    "nothingYet": "Bado hakuna kilichohifadhiwa.",
+    "noRankings": "Hakuna jedwali la washindi, mfululizo wa siku wala viwango — kujifunza si mashindano."
+  },
+  "achievements": {
+    "title": "Mafanikio",
+    "lead": "Hatua ndogo njiani, zinazohesabiwa kutokana na maendeleo yako kwenye kifaa hiki. Hakuna haraka wala tarehe ya mwisho: zinakusubiri.",
+    "off": "Mafanikio ni sehemu ya kufuatilia maendeleo. Washa ufuatiliaji hapo juu ukipenda kuyakusanya; masomo yanafaa vilevile bila hayo.",
+    "count": "{unlocked} kati ya {total} yamefunguliwa",
+    "unlocked": "Limefunguliwa",
+    "unlockedOn": "Limefunguliwa tarehe {date}",
+    "locked": "Bado",
+    "progress": "{have} kati ya {need}",
+    "notice": {
+      "one": "Fanikio limefunguliwa",
+      "many": "Mafanikio {n} yamefunguliwa",
+      "more": "na mengine {n}",
+      "see": "Tazama mafanikio yako",
+      "dismiss": "Funga"
+    },
+    "groups": {
+      "lessons": "Masomo",
+      "exercises": "Mazoezi",
+      "levels": "Viwango",
+      "courses": "Kozi"
+    }
   }
 }

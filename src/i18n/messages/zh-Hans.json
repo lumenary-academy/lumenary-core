@@ -199,5 +199,44 @@
     "prepText": "面向入学考试、英语语言考试和职业考试的课程，依据每项考试的官方资料编写。每门课程一个价格，一次付费，终身使用。使用 Scientia 从不需要为 Prep 付费。",
     "prepCta": "访问 Lumenary Prep",
     "more": "进一步了解三个分部"
+  },
+  "progress": {
+    "title": "我的进度",
+    "lead": "进度记录是可选的、私密的。任何数据都不会离开这台设备，你也永远不需要账号。",
+    "enable": "在这台设备上记住我的进度",
+    "enabled": "进度仅保存在此浏览器中。",
+    "disabled": "当前不保存进度。没有它，你同样可以学得很好。",
+    "export": "下载我的数据",
+    "import": "导入数据",
+    "clear": "删除所有已保存的进度",
+    "clearConfirm": "要删除这台设备上所有已保存的进度吗？",
+    "lessonsVisited": "已访问的课程",
+    "exercisesSolved": "已解决的练习",
+    "trailsExplored": "已探索的探奇小径",
+    "nothingYet": "尚未保存任何内容。",
+    "noRankings": "这里没有排行榜、连续打卡或排名——学习不是竞赛。"
+  },
+  "achievements": {
+    "title": "成就",
+    "lead": "学习路上的小小里程碑，依据你在这台设备上的进度计算。不必着急，也没有期限：它们会一直等着你。",
+    "off": "成就是进度记录的一部分。如果你想收集成就，请在上方开启进度记录；没有成就，课程同样好用。",
+    "count": "已解锁 {unlocked} / {total}",
+    "unlocked": "已解锁",
+    "unlockedOn": "解锁于 {date}",
+    "locked": "尚未达成",
+    "progress": "{have} / {need}",
+    "notice": {
+      "one": "解锁了一项成就",
+      "many": "解锁了 {n} 项成就",
+      "more": "以及另外 {n} 项",
+      "see": "查看你的成就",
+      "dismiss": "关闭"
+    },
+    "groups": {
+      "lessons": "课",
+      "exercises": "练习",
+      "levels": "级别",
+      "courses": "课程"
+    }
   }
 }
