@@ -99,6 +99,7 @@
     "note": "Nota",
     "reflection": "Reflexão cristã opcional",
     "reflectionNote": "Uma reflexão da tradição cristã que inspira a Lumenary Academy. Não faz parte da matemática e pode ser deixada de lado à vontade.",
+    "reflectionNoteLesson": "Uma reflexão da tradição cristã que inspira a Lumenary Academy. Não faz parte da lição e pode ser deixada de lado à vontade.",
     "showReflection": "Ler a reflexão",
     "hideReflection": "Ocultar",
     "analogy": "Uma analogia, não uma construção formal",
