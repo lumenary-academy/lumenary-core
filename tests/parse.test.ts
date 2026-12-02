@@ -104,6 +104,23 @@ describe("text answers", () => {
       expect(checkText("Hi（there）", ["Hi(there)"])).toBe("right");
     });
 
+    it("read a full-width mark with its space or without: inside a number or an abbreviation it has none", () => {
+      expect(checkText("It is 1，000 years old", ["It is 1,000 years old"])).toBe("right");
+      expect(checkText("Ｉｔ　ｉｓ　１，０００　ｙｅａｒｓ　ｏｌｄ", ["It is 1,000 years old"])).toBe("right");
+      expect(checkText("at 8 p。m。 last night", ["at 8 p.m. last night"])).toBe("right");
+      expect(checkText("ａｔ　８　ｐ．ｍ．　ｌａｓｔ　ｎｉｇｈｔ", ["at 8 p.m. last night"])).toBe("right");
+      expect(checkText("It starts at 3：30", ["It starts at 3:30"])).toBe("right");
+      // both readings in one answer
+      expect(checkText("Yes，it is 1，000。", ["Yes, it is 1,000."])).toBe("right");
+      // still strict: a comma where none belongs, or none where one does
+      expect(checkText("It is 1，000 years old", ["It is 1000 years old"])).toBe("wrong");
+      expect(checkText("Yes I am。", ["Yes, I am."])).toBe("wrong");
+      // seven marks or more: all with their space, or all without
+      expect(checkText("a，b，c，d，e，f，g，h", ["a, b, c, d, e, f, g, h"])).toBe("right");
+      expect(checkText("1，2，3，4，5，6，7，8", ["1,2,3,4,5,6,7,8"])).toBe("right");
+      expect(foldKeyboard("1，000")).toBe("1, 000");
+    });
+
     it("never fold the accepted answers: Chinese and Arabic answers keep their own punctuation", () => {
       expect(checkText("你好，我是学生。", ["你好，我是学生。"])).toBe("right");
       expect(checkText("你好，我是学生", ["你好，我是学生。"])).toBe("right");

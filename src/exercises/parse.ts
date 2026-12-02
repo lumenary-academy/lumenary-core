@@ -106,14 +106,35 @@ const KEYBOARD_MARKS: Record<string, string> = {
  * folded, so a phrase in Chinese or Arabic keeps its own punctuation (`checkText`).
  */
 export function foldKeyboard(input: string): string {
-  return input
-    .replace(/[，；：。．？！،؛؟۔।॥]/g, (c) => KEYBOARD_MARKS[c]!)
-    .replace(/[！-～　]/g, (c) => c.normalize("NFKC"));
+  return foldings(input)[0]!;
 }
 
-/** The learner's phrase as typed, and folded to an ASCII keyboard's (`foldKeyboard`), normalised; empty readings dropped. */
+const MARKS = /[，；：。．？！،؛؟۔।॥]/g;
+
+/**
+ * Every way of folding a phrase to an ASCII keyboard's. A full-width mark shows its own space, so the
+ * learner may have meant one after it or not: "Yes，I am" is "Yes, I am", but "1，000" is "1,000" and
+ * "8 p。m。" is "8 p.m.". The first way gives each mark its space (`foldKeyboard`); with up to six marks
+ * each has both readings, and with more, all marks are read with a space or all without.
+ */
+function foldings(input: string): string[] {
+  const n = input.match(MARKS)?.length ?? 0;
+  const ways = n <= 6 ? 1 << n : 2;
+  const out: string[] = [];
+  for (let w = 0; w < ways; w++) {
+    let i = 0;
+    const folded = input.replace(MARKS, (c) => {
+      const tight = n <= 6 ? (w >> i++) & 1 : w;
+      return tight ? KEYBOARD_MARKS[c]!.trimEnd() : KEYBOARD_MARKS[c]!;
+    });
+    out.push(folded.replace(/[！-～　]/g, (c) => c.normalize("NFKC")));
+  }
+  return out;
+}
+
+/** The learner's phrase as typed, and folded to an ASCII keyboard's in each way (`foldings`), normalised; empty readings dropped. */
 function readings(input: string): string[] {
-  return [...new Set([normalizeText(input), normalizeText(foldKeyboard(input))])].filter(Boolean);
+  return [...new Set([input, ...foldings(input)].map(normalizeText))].filter(Boolean);
 }
 
 /** The phrase without its accents (ñ and ü included), to tell a learner the accents are the only slip. */
